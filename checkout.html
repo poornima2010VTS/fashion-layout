@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fashion World
+
+</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Roboto',sans-serif;
+}
+
+/* ================= HEADER ================= */
+header{
+  background:#fff;
+  padding:18px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ddd;
+}
+
+.logo{
+  font-size:26px;
+  font-weight:600;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  gap:40px;
+}
+
+/* NAV LINKS */
+nav a{
+  text-decoration:none;
+  color:#000;
+  font-size:18px;
+  padding:12px 22px;
+  border-radius:6px;
+  transition:0.3s;
+}
+
+/* HOVER */
+nav a:hover{
+  background:#FF6F61;
+  color:#fff;
+}
+
+/* ACTIVE (CLICKED) */
+nav a.active{
+  background:#FF6F61;
+  color:#fff;
+}
+
+/* HEADER RIGHT */
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:50px;
+}
+
+.icon-btn{
+  font-size:22px;
+  color:#000;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.icon-btn:hover{
+  color:#FF6F61;
+}
+
+.login-btn{
+  width:160px;
+  height:55px;
+  background:#2b2b2b;
+  color:white;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:18px;
+}
+
+/* ================= MAIN ================= */
+main{
+  min-height:300px;
+  padding:40px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#2f2f2f;
+  color:#cfcfcf;
+  padding:80px 120px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap:80px;
+}
+
+/* BRAND COLUMN */
+.footer-brand h2{
+  color:#fff;
+  font-size:26px;
+  margin-bottom:18px;
+}
+
+.footer-brand p{
+  font-size:15px;
+  line-height:1.6;
+  max-width:320px;
+}
+
+/* SOCIAL ICONS */
+.social-icons{
+  display:flex;
+  gap:14px;
+  margin-top:22px;
+}
+
+.social-icons a{
+  width:38px;
+  height:38px;
+  background:#444;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  color:#fff;
+  text-decoration:none;
+  transition:0.3s;
+  font-size:16px;
+}
+
+.social-icons a:hover{
+  background:#FF6F61;
+}
+
+/* FOOTER SECTIONS */
+.footer-col h3{
+  color:#fff;
+  margin-bottom:18px;
+  font-size:18px;
+}
+
+.footer-col ul{
+  list-style:none;
+}
+
+.footer-col li{
+  margin-bottom:12px;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.footer-col li:hover{
+  color:#fff;
+}
+
+/* ================= MODAL ================= */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+
+.modal-box{
+  background:#fff;
+  width:420px;
+  padding:45px 40px;
+  border-radius:22px;
+  text-align:center;
+  position:relative;
+}
+
+.close{
+  position:absolute;
+  top:18px;
+  right:20px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.modal-box h1{
+  font-size:42px;
+  font-weight:300;
+}
+
+.modal-box h2{
+  font-size:26px;
+  margin-top:5px;
+  font-weight:600;
+}
+
+.subtext{
+  margin:25px 0;
+  color:#777;
+  font-size:18px;
+}
+
+.input-box{
+  background:#f3f3f3;
+  padding:16px 18px;
+  border-radius:16px;
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.input-box i{
+  font-size:18px;
+}
+
+.input-box span{
+  font-size:16px;
+  font-weight:500;
+}
+
+.input-box input{
+  border:none;
+  background:none;
+  outline:none;
+  width:100%;
+  font-size:16px;
+}
+
+.use-email{
+  text-align:right;
+  font-weight:600;
+  margin-bottom:15px;
+  cursor:pointer;
+}
+
+.captcha-text{
+  font-size:14px;
+  color:#000;
+  line-height:1.6;
+  margin-bottom:35px;
+}
+
+.captcha-text a{
+  color:#000;
+  font-weight:500;
+}
+
+.login-submit{
+  background:#FF6F61;
+  color:#fff;
+  border:none;
+  width:220px;
+  padding:18px;
+  border-radius:18px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* ===== LOGIN MODAL ===== */
+.login-overlay{
+  position:fixed;
+  inset:0;
+  background:white;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:200;
+}
+
+.login-box{
+  width:300px;
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+}
+
+.login-input{
+  width:100%;
+  padding:22px;
+  border-radius:40px;
+  border:none;
+  font-size:18px;
+}
+
+.login-main-btn{
+  background:#ff6f61;
+  color:#fff;
+  border:none;
+  padding:20px;
+  font-size:20px;
+  border-radius:18px;
+  cursor:pointer;
+}
+
+.social-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  background:#fff;
+  border:none;
+  padding:22px;
+  border-radius:40px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.social-btn.google{
+  color:#444;
+}
+
+.social-btn.apple{
+  color:#000;
+}
+
+/* ===== SINGLE IMAGE SECTION ===== */
+
+
+.prototype-image {
+  width: 100%;          /* container spans full width */
+  padding: 0;           /* remove padding if you want edge-to-edge */
+  background: white;    /* optional background */
+}
+
+.prototype-image img {
+  width: 100%;          /* image fills container width */
+  height: auto;         /* keeps aspect ratio */
+  display: block;       /* removes inline spacing */
+}
+.section-one{
+    height: 20px;   /* creates empty vertical space */
+}
+
+/* ===== HERO CAROUSEL ===== */
+.hero-carousel{
+  padding:70px 0;
+  overflow:hidden;
+}
+
+/* Track width allows 3.5 cards */
+.carousel-track{
+  display:flex;
+  gap:30px;
+  padding-left:80px;
+  padding-right:80px;
+  overflow-x:auto;
+  cursor:grab;
+  scroll-behavior:smooth;
+}
+
+/* Hide scrollbar */
+.carousel-track::-webkit-scrollbar{
+  display:none;
+}
+
+.card{
+  position:relative;
+  min-width:320px;   /* controls card width */
+  height:360px;      /* squarer look */
+  border-radius:20px;
+  overflow:hidden;
+  transition:transform 0.35s ease;
+  flex-shrink:0;
+}
+
+.card:hover{
+  transform:scale(1.06);
+}
+
+.card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* SMALL TRANSPARENT LABEL */
+.card-label{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  padding:8px 22px;
+  font-size:15px;
+  font-weight:500;
+  color:#000;
+  background:rgba(255,255,255,0.55);
+  border-radius:30px;
+  backdrop-filter:blur(3px);
+  pointer-events:none;
+}
+/* second cards */
+.product-section{
+  padding:40px 60px;
+}
+
+.product-row{
+  display:flex;
+  gap: 120px;
+}
+
+.product-card{
+  width:260px;
+  border-radius:18px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 12px 30px rgba(0,0,0,0.12);
+}
+
+.product-card img{
+  width:100%;
+  height:330px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:16px;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+
+.top h3{
+  margin:0;
+  font-size:18px;
+  font-weight:600;
+}
+
+.top p{
+  margin:4px 0 0;
+  font-size:13px;
+  color:#777;
+}
+
+.price{
+  font-weight:700;
+  font-size:18px;
+}
+
+.bottom{
+  margin-top:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.rating{
+  font-size:16px;
+  font-weight:600;
+}
+
+.rating span{
+  color:#f5c518;
+  margin-left:2px;
+}
+
+.bottom button{
+  background:#ff6f61;
+  border:none;
+  color:#fff;
+  padding:10px 18px;
+  border-radius:12px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.bottom button:hover{
+  background:#ff5648;
+}
+
+.buy-btn{
+  background:#FF6F61;
+  color:#fff;
+  padding:14px 26px;
+  border-radius:18px;
+  font-size:16px;
+  text-decoration:none;
+  display:inline-block;
+  transition:0.3s;
+}
+
+.buy-btn:hover{
+  background:#e85b50;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+ <div class="logo">
+  <img src="logo.png" alt="Fashion World Logo">
+</div>
+
+  <nav id="navbar">
+    
+          <a href="index.html" class="active">Home</a>
+          <a href="categories.html">Categories</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        
+
+  </nav>
+
+  <div class="header-right">
+    <!-- <i class="fa-solid fa-cart-shopping icon-btn"></i> -->
+      <a href="cart.html"> 
+        <i class="fa-solid fa-cart-shopping icon-btn"></i>
+     </a>
+    <i class="fa-regular fa-user icon-btn" onclick="openLogin()"></i>
+    <button class="login-btn" onclick="openLogin()">Login</button>
+
+    <i class="fa-regular fa-user icon-btn" onclick="openLogin()"></i>
+
+  </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<!-- ================= PRODUCT HERO SECTION ================= -->
+<section class="section-one">
+</section>
+<section class="prototype-image">
+<img src="checkout.png" alt="Prototype section image">
+</section>
+<section class="section-one">
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-grid">
+
+    <div class="footer-brand">
+      <h2>LUXE.</h2>
+      <p>Premium fashion for the modern connoisseur. Elevate your style with our curated collections.</p>
+
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>Shop</h3>
+      <ul>
+        <li>Women</li>
+        <li>Men</li>
+        <li>Accessories</li>
+        <li>New Arrivals</li>
+        <li>Sale</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Help</h3>
+      <ul>
+        <li>Customer Service</li>
+        <li>My Account</li>
+        <li>Find a Store</li>
+        <li>Shipping & Returns</li>
+        <li>FAQ</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>About</h3>
+      <ul>
+        <li>Our Story</li>
+        <li>Careers</li>
+        <li>Corporate Responsibility</li>
+        <li>Press</li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-box">
+
+    <input type="text" placeholder="Username" class="login-input">
+    <input type="password" placeholder="Password" class="login-input">
+
+    <button class="login-main-btn" onclick="loginSuccess()">Login</button>
+
+    <button class="social-btn google">
+      <i class="fa-brands fa-google"></i>
+      Continue with Google
+    </button>
+
+    <button class="social-btn apple">
+      <i class="fa-brands fa-apple"></i>
+      Continue with Apple
+    </button>
+
+  </div>
+</div>
+
+
+
+<!-- ================= JS ================= -->
+<script>
+/* MODAL */
+
+function openLogin(){
+  document.getElementById("loginOverlay").style.display = "flex";
+}
+
+function loginSuccess(){
+  alert("Login Successful!");
+  document.getElementById("loginOverlay").style.display = "none";
+}
+</script>
+
+<script>
+
+
+
+const links = document.querySelectorAll(".nav-link");
+const currentPage = window.location.pathname.split("/").pop();
+
+links.forEach(link => {
+  if (link.getAttribute("href") === currentPage) {
+    link.classList.add("active");
+  } else {
+    link.classList.remove("active");
+  }
+});
+</script>
+
+<script>
+const slider = document.getElementById("carousel");
+
+let isDown = false;
+let startX;
+let scrollLeft;
+
+slider.addEventListener("mousedown", (e) => {
+  isDown = true;
+  slider.style.cursor = "grabbing";
+  startX = e.pageX - slider.offsetLeft;
+  scrollLeft = slider.scrollLeft;
+});
+
+slider.addEventListener("mouseleave", () => {
+  isDown = false;
+  slider.style.cursor = "grab";
+});
+
+slider.addEventListener("mouseup", () => {
+  isDown = false;
+  slider.style.cursor = "grab";
+});
+
+slider.addEventListener("mousemove", (e) => {
+  if (!isDown) return;
+  e.preventDefault();
+  const x = e.pageX - slider.offsetLeft;
+  const walk = (x - startX) * 2; // speed
+  slider.scrollLeft = scrollLeft - walk;
+});
+</script>
+
+</body>
+</html>

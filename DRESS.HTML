@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion World</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&family=Inter:wght@400;700&family=Playfair+Display:wght@400;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #F5F5F5;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 30px;
+    background-color: #F5F5F5;
+    height: 107px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo */
+header .logo {
+    font-family: 'Hachi Maru Pop', cursive;
+    font-size: 24px;
+    color: #000;
+}
+
+/* Nav Menu */
+header nav {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+header nav a {
+    text-decoration: none;
+    color: #000;
+    font-size: 18px;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+header nav a.categories {
+    background-color: #FF6F61;
+    color: #fff;
+}
+
+header nav a:hover {
+    background-color: #ddd;
+}
+
+/* Icons */
+header .icons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+header .icons i {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Login Button */
+header .login-btn {
+    padding: 10px 20px;
+    background-color: #2C2C2C;
+    color: #fff;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Main Container */
+main {
+    display: flex;
+    max-width: 1400px;
+    margin: 20px auto;
+    gap: 20px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.sidebar h3 {
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.sidebar .filter-section {
+    margin-bottom: 20px;
+}
+
+.sidebar .filter-section button {
+    margin: 5px 5px 0 0;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    background-color: #fff;
+}
+
+.sidebar .filter-section button:hover {
+    background-color: #FF6F61;
+    color: #fff;
+    border-color: #FF6F61;
+}
+
+/* Product Grid */
+.products {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+/* Product Card */
+.product-card {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.product-card h4 {
+    font-size: 16px;
+    margin: 8px 0 4px;
+    font-weight: 600;
+}
+
+.product-card p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 4px;
+}
+
+.product-card .price {
+    font-weight: 700;
+    color: #000;
+}
+
+/* Footer */
+footer {
+    background-color: #2C2C2C;
+    color: #fff;
+    padding: 60px 20px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    justify-content: center;
+}
+
+footer .footer-section {
+    min-width: 200px;
+}
+
+footer .footer-section h4 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+footer .footer-section p, 
+footer .footer-section a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+footer .social-icons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+footer .social-icons i {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+}
+
+footer .social-icons i:hover {
+    background-color: #FF6F61;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Fashion World</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#" class="categories">Categories</a>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+    </nav>
+    <div class="icons">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <i class="fa-solid fa-user"></i>
+        <button class="login-btn">Login</button>
+    </div>
+</header>
+
+<main>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="filter-section">
+            <h3>Categories</h3>
+            <button>All</button>
+            <button>Men</button>
+            <button>Women</button>
+        </div>
+        <div class="filter-section">
+            <h3>Size</h3>
+            <button>S</button>
+            <button>M</button>
+            <button>L</button>
+            <button>XL</button>
+            <button>XXL</button>
+            <button>XXXL</button>
+        </div>
+    </aside>
+
+    <!-- Product Grid -->
+    <section class="products">
+        <div class="product-card">
+            <img src="Frame 2656.jpg" alt="Skirt & Jeans">
+            <h4>Skirt & Jeans</h4>
+            <p>Casual Wear</p>
+            <div class="price">$500</div>
+        </div>
+        <div class="product-card">
+            <img src="https://via.placeholder.com/180x180.png?text=Saree" alt="Saree">
+            <h4>Saree</h4>
+            <p>Traditional Wear</p>
+            <div class="price">$1000</div>
+        </div>
+        <div class="product-card">
+            <img src="https://via.placeholder.com/180x180.png?text=T-Shirt+&+Jeans" alt="T-Shirt & Jeans">
+            <h4>T-Shirt & Jeans</h4>
+            <p>Casual Wear</p>
+            <div class="price">$600</div>
+        </div>
+        <!-- Repeat cards as in screenshot -->
+        <div class="product-card">
+            <img src="https://via.placeholder.com/180x180.png?text=Kurti" alt="Kurti">
+            <h4>Kurti</h4>
+            <p>Festival Wear</p>
+            <div class="price">$500</div>
+        </div>
+        <div class="product-card">
+            <img src="https://via.placeholder.com/180x180.png?text=Kurti" alt="Kurti">
+            <h4>Kurti</h4>
+            <p>Festival Wear</p>
+            <div class="price">$500</div>
+        </div>
+        <div class="product-card">
+            <img src="https://via.placeholder.com/180x180.png?text=Saree" alt="Saree">
+            <h4>Saree</h4>
+            <p>Traditional Wear</p>
+            <div class="price">$2000</div>
+        </div>
+        <!-- Additional cards can be added similarly -->
+    </section>
+</main>
+
+<footer>
+    <div class="footer-section">
+        <h4>LUXE.</h4>
+        <p>Premium fashion for the modern connoisseur. Elevate your style with our curated collections.</p>
+        <div class="social-icons">
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-pinterest-p"></i>
+        </div>
+    </div>
+    <div class="footer-section">
+        <h4>Shop</h4>
+        <a href="#">Women</a>
+        <a href="#">Men</a>
+        <a href="#">Accessories</a>
+        <a href="#">New Arrivals</a>
+        <a href="#">Sale</a>
+    </div>
+    <div class="footer-section">
+        <h4>Help</h4>
+        <a href="#">Customer Service</a>
+        <a href="#">My Account</a>
+        <a href="#">Find a Store</a>
+        <a href="#">Shipping & Returns</a>
+        <a href="#">FAQ</a>
+    </div>
+    <div class="footer-section">
+        <h4>About</h4>
+        <a href="#">Our Story</a>
+        <a href="#">Careers</a>
+        <a href="#">Corporate Responsibility</a>
+        <a href="#">Press</a>
+    </div>
+</footer>
+</body>
+</html>
